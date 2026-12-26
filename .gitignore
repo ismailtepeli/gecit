@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+derleme.txt
+son-*.txt
