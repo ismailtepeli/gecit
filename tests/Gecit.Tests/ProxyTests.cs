@@ -15,10 +15,10 @@ public class ProxyTests
     private static ProxyServer StartProxy(FakeIsp isp, Domains? domains = null, StrategyMemory? memory = null)
     {
         var proxy = new ProxyServer(domains ?? new Domains(Domains.Discord), (_, _) => Task.FromResult(Loopback), memory ?? new StrategyMemory(),
-            async (ip, _, ct) =>
+            async (_, _, ct) => // DNS ne derse desin sahte ISS'ye bağlan
             {
                 var s = new Socket(SocketType.Stream, ProtocolType.Tcp);
-                await s.ConnectAsync(ip, isp.Port, ct);
+                await s.ConnectAsync(IPAddress.Loopback, isp.Port, ct);
                 return s;
             }) { FirstByteTimeout = TimeSpan.FromSeconds(2) };
         proxy.Start(0);
